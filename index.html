@@ -1,0 +1,63 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vetri IT Systems - Employee Payslip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="asset/css/styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="left">
+      <div class="brand">
+        <div class="logo">
+          <img src="asset/image/VETRI TECHNOLOGY SOLUTIONS_49681133_logo.jpg" alt="" />
+        </div>
+        <div>
+          <h1>VETRI IT SYSTEMS</h1>
+          <p>-Employee Payslip-</p>
+        </div>
+      </div>
+
+      <div class="illustration" aria-hidden="true">
+        <img src="asset/image/flat-worried-woman-have-list-credit-debts-overdue-bills-girl-reading-letter-from-collection-agency-about-financial-problems-loans-unpaid-tax-calculation-payment-expenses-concept.png" alt="" />
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Hello, Welcome Back!<br />Login to continue</h2>
+      <form class="login-form" novalidate>
+        <div class="field">
+          <label class="input">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4 0-7 2-7 4v2h14v-2c0-2-3-4-7-4z" fill="currentColor" />
+            </svg>
+            <input type="text" name="identity" placeholder="Username/Email" autocomplete="username" />
+          </label>
+          <p class="error-message" id="identity-error">Enter a username or a valid email like name@email.com.</p>
+        </div>
+        <div class="field">
+          <label class="input">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2zm-7-2a2 2 0 0 1 4 0v2h-4zm7 11H7v-7h10z" fill="currentColor" />
+            </svg>
+            <input type="password" name="password" placeholder="Password" />
+          </label>
+        </div>
+
+        <div class="row">
+          <label class="remember"><input type="checkbox" checked /> Remember me</label>
+          <a href="#">Forget Password?</a>
+        </div>
+
+        <button class="login" type="submit">Login</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="asset/js/index.js"></script>
+</body>
+</html>

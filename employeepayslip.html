@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Employee Payslip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="asset/css/employeepayslip.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-block">
+      <h1>VETRI IT SYSTEMS</h1>
+      <p>-Employee Payslip-</p>
+    </div>
+
+    <div class="topbar-actions">
+      <a class="top-link" href="#employee-payslip-card">Generate Payslip</a>
+      <a class="logout-btn" href="index.html" id="logout-link">Logout</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <h2>EMPLOYEE PAYSLIP</h2>
+
+      <div class="hero-actions">
+        <button class="action-btn action-btn-light" type="button" id="print-btn">
+          <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 8V4h10v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="5" y="14" width="14" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <rect x="3" y="8" width="18" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <path d="M17 11h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+          <span>Print</span>
+        </button>
+        <button class="action-btn action-btn-solid" type="button" id="download-btn">
+          <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <path d="m8.5 10.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span>Download</span>
+        </button>
+      </div>
+
+      <article class="payslip-card" id="employee-payslip-card">
+        <div class="statement-top">
+          <div class="company-meta">
+            <img src="asset/image/VETRI TECHNOLOGY SOLUTIONS_49681133_logo.jpg" alt="Vetri IT Systems logo" class="company-logo" />
+            <h3>VETRI IT SYSTEMS PVT LTD.,</h3>
+            <p>Shanthi complex, Second floor,</p>
+            <p>Surandai, Tenkasi - 627 859</p>
+            <p>India</p>
+          </div>
+
+          <div class="employee-statement">
+            <h4>Employee Statement</h4>
+            <div class="statement-grid">
+              <div class="statement-row">
+                <span>Employee Name</span>
+                <strong id="employee-name"></strong>
+              </div>
+              <div class="statement-row">
+                <span>Employee ID</span>
+                <strong id="employee-id"></strong>
+              </div>
+              <div class="statement-row">
+                <span>Pay Period</span>
+                <strong id="pay-period"></strong>
+              </div>
+              <div class="statement-row">
+                <span>Paid Days</span>
+                <strong id="paid-days"></strong>
+              </div>
+              <div class="statement-row">
+                <span>Loss of Pay Days</span>
+                <strong id="loss-of-pay-days"></strong>
+              </div>
+              <div class="statement-row">
+                <span>Payment Date</span>
+                <strong id="payment-date"></strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="income-grid">
+          <div class="table-card">
+            <div class="table-head">
+              <span>Earnings</span>
+              <span>Amount</span>
+            </div>
+            <div class="table-body">
+              <div class="table-row">
+                <span>Basic</span>
+                <span id="basic-amount">&#8377; 15,000</span>
+              </div>
+              <div class="table-row">
+                <span>Incentive</span>
+                <span id="incentive-amount">&#8377; 1,000</span>
+              </div>
+            </div>
+            <div class="table-total">
+              <span>Gross Earnings</span>
+              <span id="gross-earnings">&#8377; 16,000</span>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-head">
+              <span>Deduction</span>
+              <span>Amount</span>
+            </div>
+            <div class="table-body">
+              <div class="table-row">
+                <span>Income Tax</span>
+                <span id="income-tax">&#8377; 500</span>
+              </div>
+            </div>
+            <div class="table-total">
+              <span>Total Deduction</span>
+              <span id="total-deduction">&#8377; 500</span>
+            </div>
+          </div>
+        </div>
+
+        <section class="net-pay">
+          <div>
+            <h4>TOTAL NET PAYABLE</h4>
+            <p>Gross Earnings - Total Deduction</p>
+          </div>
+          <div class="net-pill" id="net-pay">&#8377; 15,500</div>
+        </section>
+
+        <p class="amount-text" id="amount-in-words">Amount in words : Indian Rupee Fifteen thousand Five Hundred Only</p>
+
+        <div class="acknowledge">
+          <h5>ACKNOWLEDGED BY,</h5>
+
+          <div class="signature-grid">
+            <div class="signature-block">
+              <div class="signature-line"></div>
+              <strong id="employee-signature-name"></strong>
+              <p>Employee, VETRI IT SYSTEMS PVT LTD.,</p>
+            </div>
+
+            <div class="signature-block">
+              <div class="signature-line"></div>
+              <strong>AUTHORISED NAME</strong>
+              <p>Managing Director, VETRI IT SYSTEMS PVT LTD.,</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="asset/js/employeepayslip.js"></script>
+</body>
+</html>

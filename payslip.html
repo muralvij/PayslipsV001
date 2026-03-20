@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Employee Payslip Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="asset/css/payslip.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-block">
+      <h1>VETRI IT SYSTEMS</h1>
+      <p>-Employee Payslip-</p>
+    </div>
+
+    <div class="topbar-actions">
+      <a class="top-link" href="#payslip-card">Generate Payslip</a>
+      <a class="logout-btn" href="index.html" id="logout-link">Logout</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <h2>EMPLOYEE PAYSLIP GENERATOR</h2>
+
+      <article class="payslip-card" id="payslip-card">
+        <div class="payslip-head">
+          <div class="company-meta">
+            <img src="asset/image/VETRI TECHNOLOGY SOLUTIONS_49681133_logo.jpg" alt="Vetri IT Systems logo" class="company-logo" />
+            <h3>VETRI IT SYSTEMS PVT LTD.,</h3>
+            <p>Shanthi complex, Second floor,</p>
+            <p>Surandai, Tenkasi - 627 859</p>
+            <p>India</p>
+          </div>
+
+          <div class="month-meta">
+            <p>Payslip for the Month</p>
+            <strong id="payslip-month-label">OCTOBER 2026</strong>
+          </div>
+        </div>
+
+        <section class="detail-section">
+          <h4>Employee Pay Summary<span>*</span></h4>
+
+          <div class="summary-grid">
+            <div class="field-row">
+              <label>Employee Name</label>
+              <input type="text" id="employee-name" />
+            </div>
+            <div class="field-row">
+              <label>Paid Days</label>
+              <input type="text" id="paid-days" value="26" readonly />
+            </div>
+            <div class="field-row">
+              <label>Employee ID</label>
+              <input type="text" id="employee-id" />
+            </div>
+            <div class="field-row">
+              <label>Loss of Pay Days</label>
+              <input type="number" id="loss-of-pay-days" value="0" min="0" max="26" />
+            </div>
+            <div class="field-row">
+              <label>Pay Period</label>
+              <input type="month" id="pay-period-month" value="2026-09" />
+            </div>
+            <div class="field-row">
+              <label>Payment Date</label>
+              <input type="text" id="payment-date" readonly />
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-section">
+          <h4>Income Details<span>*</span></h4>
+
+          <div class="income-grid">
+            <div class="table-card">
+              <div class="table-head">
+                <span>Earnings</span>
+                <span>Amount</span>
+              </div>
+              <div class="table-body">
+                <div class="table-row">
+                  <span>Basic</span>
+                  <span id="basic-amount">&#8377; 15,000</span>
+                </div>
+                <div class="table-row">
+                  <span>Incentive</span>
+                  <span id="incentive-amount">&#8377; 1,000</span>
+                </div>
+              </div>
+              <div class="table-total">
+                <span>Gross Earnings</span>
+                <span id="gross-earnings">&#8377; 16,000</span>
+              </div>
+            </div>
+
+            <div class="table-card">
+              <div class="table-head">
+                <span>Deduction</span>
+                <span>Amount</span>
+              </div>
+              <div class="table-body">
+                <div class="table-row">
+                  <span>Income Tax</span>
+                  <span id="income-tax">&#8377; 500</span>
+                </div>
+              </div>
+              <div class="table-total">
+                <span>Total Deduction</span>
+                <span id="total-deduction">&#8377; 500</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-section net-pay">
+          <div>
+            <h4>TOTAL NET PAYABLE</h4>
+            <p>Gross Earnings - Total Deduction</p>
+          </div>
+          <div class="net-pill" id="net-pay">&#8377; 15,500</div>
+        </section>
+
+        <p class="amount-text" id="amount-in-words">Amount in words : Indian Rupee Fifteen thousand Five Hundred Only</p>
+
+        <div class="action-row">
+          <button class="generate-btn" type="button" id="generate-btn">Generate Payslip</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="asset/js/payslip.js"></script>
+</body>
+</html>
